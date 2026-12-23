@@ -1,0 +1,190 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #F7F8FC;
+  --surface: #FFFFFF;
+  --surface-elevated: #F1F4FA;
+  --border: rgba(17, 24, 39, 0.09);
+  --border-strong: rgba(17, 24, 39, 0.16);
+  --text: #111827;
+  --text-muted: #525E75;
+  --accent: #3B82F6;
+  --accent-soft: rgba(59, 130, 246, 0.12);
+  --accent-hover: #2563EB;
+  --accent-fg: #FFFFFF;
+  --tick: #14B8A6;
+  --tick-soft: rgba(20, 184, 166, 0.16);
+  --tick-text: #0F766E;
+  --danger: #DC2626;
+  --warning: #D97706;
+}
+
+.dark {
+  --bg: #0B1020;
+  --surface: #151C32;
+  --surface-elevated: #1C2540;
+  --border: rgba(232, 236, 248, 0.09);
+  --border-strong: rgba(232, 236, 248, 0.18);
+  --text: #E8ECF8;
+  --text-muted: #9AA6C5;
+  --accent: #3B82F6;
+  --accent-soft: rgba(59, 130, 246, 0.18);
+  --accent-hover: #60A5FA;
+  --accent-fg: #FFFFFF;
+  --tick: #14B8A6;
+  --tick-soft: rgba(20, 184, 166, 0.2);
+  --tick-text: #5EEAD4;
+  --danger: #F87171;
+  --warning: #FBBF24;
+}
+
+/* Accent palettes */
+[data-accent="blue"] {
+  --accent: #3B82F6;
+  --accent-hover: #2563EB;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+}
+[data-accent="purple"] {
+  --accent: #8B5CF6;
+  --accent-hover: #7C3AED;
+  --accent-soft: rgba(139, 92, 246, 0.16);
+}
+[data-accent="green"] {
+  --accent: #10B981;
+  --accent-hover: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.16);
+}
+[data-accent="orange"] {
+  --accent: #F97316;
+  --accent-hover: #EA580C;
+  --accent-soft: rgba(249, 115, 22, 0.16);
+}
+[data-accent="pink"] {
+  --accent: #EC4899;
+  --accent-hover: #DB2777;
+  --accent-soft: rgba(236, 72, 153, 0.16);
+}
+
+/* User text color preferences */
+.dark[data-text-color="soft"] {
+  --text: #DCE3F4;
+  --text-muted: #93A0BF;
+}
+.dark[data-text-color="warm"] {
+  --text: #F5EFE6;
+  --text-muted: #B6AA99;
+}
+.dark[data-text-color="cool"] {
+  --text: #E2F1FA;
+  --text-muted: #8FAFC4;
+}
+:root:not(.dark)[data-text-color="soft"] {
+  --text: #1F2937;
+  --text-muted: #5B6472;
+}
+:root:not(.dark)[data-text-color="warm"] {
+  --text: #29211B;
+  --text-muted: #6C5D50;
+}
+:root:not(.dark)[data-text-color="cool"] {
+  --text: #0F2334;
+  --text-muted: #4C6578;
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  .font-mono-num {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-tamil {
+    font-family: "Noto Sans Tamil", "Plus Jakarta Sans", sans-serif;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--accent);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Flip digit subtle 3D depth card */
+.flip-digit {
+  background: linear-gradient(
+    180deg,
+    var(--surface-elevated) 0%,
+    var(--surface-elevated) 49.5%,
+    var(--border-strong) 50%,
+    var(--surface) 50.5%,
+    var(--surface) 100%
+  );
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  perspective: 320px;
+}
+
+@keyframes flipPulse {
+  0% { transform: rotateX(-14deg); opacity: 0.85; }
+  100% { transform: rotateX(0deg); opacity: 1; }
+}
+
+.animate-flip-tick {
+  animation: flipPulse 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Disable animations when user toggles motion off or prefers reduced motion */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

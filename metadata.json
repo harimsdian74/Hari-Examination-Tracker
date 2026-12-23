@@ -1,0 +1,6 @@
+{
+  "name": "Hari Examination Tracker",
+  "description": "Free offline-ready Tamil Nadu State Board Class 12 (2027) study tracker with live exam countdown, question grids, daily planner, focus timer, and exam records.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

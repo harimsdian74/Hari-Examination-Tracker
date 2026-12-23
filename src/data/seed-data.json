@@ -1,0 +1,544 @@
+{
+  "examYear": 2027,
+  "firstPaperDate": "2027-03-03T10:00:00+05:30",
+  "firstPaperLabel": "Tamil — Paper I (10:00 AM IST)",
+  "subjects": [
+    {
+      "id": "tamil",
+      "name": "Tamil",
+      "shortName": "TAM",
+      "nativeName": "தமிழ்",
+      "color": "#EC4899",
+      "softColor": "rgba(236, 72, 153, 0.14)",
+      "mode": "builder",
+      "defaultExamDate": "2027-03-03T10:00:00+05:30",
+      "examLabel": "Language — Tamil",
+      "chapters": [
+        { "id": "tam-1", "number": 1, "title": "இயல் 1 — உயிரினும் ஓம்பப் படும்", "sections": [] },
+        { "id": "tam-2", "number": 2, "title": "இயல் 2 — பெய்யெனப் பெய்யும் மழை", "sections": [] },
+        { "id": "tam-3", "number": 3, "title": "இயல் 3 — சுற்றத்தார் கண்ணே உள", "sections": [] },
+        { "id": "tam-4", "number": 4, "title": "இயல் 4 — செல்வத்துள் எல்லாம் தலை", "sections": [] },
+        { "id": "tam-5", "number": 5, "title": "இயல் 5 — நாடென்ப நாட்டின் தலை", "sections": [] },
+        { "id": "tam-6", "number": 6, "title": "இயல் 6 — சிற்பிகள் செதுக்கும்", "sections": [] },
+        { "id": "tam-7", "number": 7, "title": "இயல் 7 — அறிவியல் உலகம்", "sections": [] },
+        { "id": "tam-8", "number": 8, "title": "இயல் 8 — எல்லா உயிரும் தொழும்", "sections": [] }
+      ]
+    },
+    {
+      "id": "english",
+      "name": "English",
+      "shortName": "ENG",
+      "color": "#8B5CF6",
+      "softColor": "rgba(139, 92, 246, 0.14)",
+      "mode": "builder",
+      "defaultExamDate": "2027-03-06T10:00:00+05:30",
+      "examLabel": "English",
+      "chapters": [
+        { "id": "eng-1", "number": 1, "title": "Unit 1 — Two Gentlemen of Verona", "sections": [] },
+        { "id": "eng-2", "number": 2, "title": "Unit 2 — A Nice Cup of Tea", "sections": [] },
+        { "id": "eng-3", "number": 3, "title": "Unit 3 — In Celebration of Being Alive", "sections": [] },
+        { "id": "eng-4", "number": 4, "title": "Unit 4 — The Summit", "sections": [] },
+        { "id": "eng-5", "number": 5, "title": "Unit 5 — The Chair", "sections": [] },
+        { "id": "eng-6", "number": 6, "title": "Unit 6 — On the Rule of the Road", "sections": [] }
+      ]
+    },
+    {
+      "id": "maths",
+      "name": "Mathematics",
+      "shortName": "MAT",
+      "color": "#F59E0B",
+      "softColor": "rgba(245, 158, 11, 0.14)",
+      "mode": "numbered",
+      "comingSoon": true,
+      "defaultExamDate": "2027-03-15T10:00:00+05:30",
+      "examLabel": "Mathematics",
+      "chapters": []
+    },
+    {
+      "id": "physics",
+      "name": "Physics",
+      "shortName": "PHY",
+      "color": "#3B82F6",
+      "softColor": "rgba(59, 130, 246, 0.14)",
+      "mode": "numbered",
+      "defaultExamDate": "2027-03-19T10:00:00+05:30",
+      "examLabel": "Physics",
+      "chapters": [
+        {
+          "id": "phy-1",
+          "number": 1,
+          "title": "Electrostatics",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 14 },
+            { "id": "long", "label": "Long Answer", "count": 9 },
+            { "id": "numerical", "label": "Numerical Problems", "count": 8 }
+          ]
+        },
+        {
+          "id": "phy-2",
+          "number": 2,
+          "title": "Current Electricity",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 12 },
+            { "id": "long", "label": "Long Answer", "count": 7 },
+            { "id": "numerical", "label": "Numerical Problems", "count": 8 }
+          ]
+        },
+        {
+          "id": "phy-3",
+          "number": 3,
+          "title": "Magnetism and Magnetic Effects of Electric Current",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 13 },
+            { "id": "long", "label": "Long Answer", "count": 8 },
+            { "id": "numerical", "label": "Numerical Problems", "count": 6 }
+          ]
+        },
+        {
+          "id": "phy-4",
+          "number": 4,
+          "title": "Electromagnetic Induction and Alternating Current",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 14 },
+            { "id": "long", "label": "Long Answer", "count": 9 },
+            { "id": "numerical", "label": "Numerical Problems", "count": 10 }
+          ]
+        },
+        {
+          "id": "phy-5",
+          "number": 5,
+          "title": "Electromagnetic Waves",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 10 },
+            { "id": "short", "label": "Short Answer", "count": 8 },
+            { "id": "long", "label": "Long Answer", "count": 5 },
+            { "id": "numerical", "label": "Numerical Problems", "count": 4 }
+          ]
+        },
+        {
+          "id": "phy-6",
+          "number": 6,
+          "title": "Ray Optics",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 12 },
+            { "id": "long", "label": "Long Answer", "count": 8 },
+            { "id": "numerical", "label": "Numerical Problems", "count": 9 }
+          ]
+        },
+        {
+          "id": "phy-7",
+          "number": 7,
+          "title": "Wave Optics",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 13 },
+            { "id": "long", "label": "Long Answer", "count": 8 },
+            { "id": "numerical", "label": "Numerical Problems", "count": 7 }
+          ]
+        },
+        {
+          "id": "phy-8",
+          "number": 8,
+          "title": "Dual Nature of Radiation and Matter",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 12 },
+            { "id": "long", "label": "Long Answer", "count": 6 },
+            { "id": "numerical", "label": "Numerical Problems", "count": 6 }
+          ]
+        },
+        {
+          "id": "phy-9",
+          "number": 9,
+          "title": "Atomic and Nuclear Physics",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 14 },
+            { "id": "long", "label": "Long Answer", "count": 8 },
+            { "id": "numerical", "label": "Numerical Problems", "count": 8 }
+          ]
+        },
+        {
+          "id": "phy-10",
+          "number": 10,
+          "title": "Electronics and Communication",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 14 },
+            { "id": "long", "label": "Long Answer", "count": 8 },
+            { "id": "numerical", "label": "Numerical Problems", "count": 5 }
+          ]
+        },
+        {
+          "id": "phy-11",
+          "number": 11,
+          "title": "Recent Developments in Physics",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 10 },
+            { "id": "short", "label": "Short Answer", "count": 7 },
+            { "id": "long", "label": "Long Answer", "count": 4 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemistry",
+      "name": "Chemistry",
+      "shortName": "CHE",
+      "color": "#10B981",
+      "softColor": "rgba(16, 185, 129, 0.14)",
+      "mode": "numbered",
+      "defaultExamDate": "2027-03-23T10:00:00+05:30",
+      "examLabel": "Chemistry",
+      "chapters": [
+        {
+          "id": "che-1",
+          "number": 1,
+          "title": "Metallurgy",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 10 },
+            { "id": "long", "label": "Detail Answer", "count": 6 }
+          ]
+        },
+        {
+          "id": "che-2",
+          "number": 2,
+          "title": "p-Block Elements — I",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 12 },
+            { "id": "long", "label": "Detail Answer", "count": 7 }
+          ]
+        },
+        {
+          "id": "che-3",
+          "number": 3,
+          "title": "p-Block Elements — II",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 11 },
+            { "id": "long", "label": "Detail Answer", "count": 6 }
+          ]
+        },
+        {
+          "id": "che-4",
+          "number": 4,
+          "title": "Transition and Inner Transition Elements",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 10 },
+            { "id": "long", "label": "Detail Answer", "count": 6 }
+          ]
+        },
+        {
+          "id": "che-5",
+          "number": 5,
+          "title": "Coordination Chemistry",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 12 },
+            { "id": "long", "label": "Detail Answer", "count": 6 }
+          ]
+        },
+        {
+          "id": "che-6",
+          "number": 6,
+          "title": "Solid State",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 10 },
+            { "id": "long", "label": "Detail Answer", "count": 6 },
+            { "id": "numerical", "label": "Numerical Problems", "count": 5 }
+          ]
+        },
+        {
+          "id": "che-7",
+          "number": 7,
+          "title": "Chemical Kinetics",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 10 },
+            { "id": "long", "label": "Detail Answer", "count": 6 },
+            { "id": "numerical", "label": "Numerical Problems", "count": 6 }
+          ]
+        },
+        {
+          "id": "che-8",
+          "number": 8,
+          "title": "Ionic Equilibrium",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 10 },
+            { "id": "long", "label": "Detail Answer", "count": 5 },
+            { "id": "numerical", "label": "Numerical Problems", "count": 6 }
+          ]
+        },
+        {
+          "id": "che-9",
+          "number": 9,
+          "title": "Electro Chemistry",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 11 },
+            { "id": "long", "label": "Detail Answer", "count": 6 },
+            { "id": "numerical", "label": "Numerical Problems", "count": 6 }
+          ]
+        },
+        {
+          "id": "che-10",
+          "number": 10,
+          "title": "Surface Chemistry",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 12 },
+            { "id": "long", "label": "Detail Answer", "count": 5 }
+          ]
+        },
+        {
+          "id": "che-11",
+          "number": 11,
+          "title": "Hydroxy Compounds and Ethers",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 12 },
+            { "id": "long", "label": "Detail Answer", "count": 6 }
+          ]
+        },
+        {
+          "id": "che-12",
+          "number": 12,
+          "title": "Carbonyl Compounds and Carboxylic Acids",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 12 },
+            { "id": "long", "label": "Detail Answer", "count": 7 }
+          ]
+        },
+        {
+          "id": "che-13",
+          "number": 13,
+          "title": "Organic Nitrogen Compounds",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 11 },
+            { "id": "long", "label": "Detail Answer", "count": 6 }
+          ]
+        },
+        {
+          "id": "che-14",
+          "number": 14,
+          "title": "Biomolecules",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 10 },
+            { "id": "long", "label": "Detail Answer", "count": 5 }
+          ]
+        },
+        {
+          "id": "che-15",
+          "number": 15,
+          "title": "Chemistry in Everyday Life",
+          "sections": [
+            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
+            { "id": "short", "label": "Short Answer", "count": 10 },
+            { "id": "long", "label": "Detail Answer", "count": 4 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs",
+      "name": "Computer Science",
+      "shortName": "CS",
+      "color": "#06B6D4",
+      "softColor": "rgba(6, 182, 212, 0.14)",
+      "mode": "numbered",
+      "defaultExamDate": "2027-03-10T10:00:00+05:30",
+      "examLabel": "Computer Science",
+      "chapters": [
+        {
+          "id": "cs-1",
+          "number": 1,
+          "title": "Function",
+          "sections": [
+            { "id": "mcq", "label": "Part I — MCQ", "count": 10 },
+            { "id": "very_short", "label": "Part II — Very Short", "count": 5 },
+            { "id": "short", "label": "Part III — Short Answer", "count": 4 },
+            { "id": "detail", "label": "Part IV — Detail Answer", "count": 3 }
+          ]
+        },
+        {
+          "id": "cs-2",
+          "number": 2,
+          "title": "Data Abstraction",
+          "sections": [
+            { "id": "mcq", "label": "Part I — MCQ", "count": 10 },
+            { "id": "very_short", "label": "Part II — Very Short", "count": 5 },
+            { "id": "short", "label": "Part III — Short Answer", "count": 4 },
+            { "id": "detail", "label": "Part IV — Detail Answer", "count": 3 }
+          ]
+        },
+        {
+          "id": "cs-3",
+          "number": 3,
+          "title": "Scoping",
+          "sections": [
+            { "id": "mcq", "label": "Part I — MCQ", "count": 10 },
+            { "id": "very_short", "label": "Part II — Very Short", "count": 5 },
+            { "id": "short", "label": "Part III — Short Answer", "count": 4 },
+            { "id": "detail", "label": "Part IV — Detail Answer", "count": 3 }
+          ]
+        },
+        {
+          "id": "cs-4",
+          "number": 4,
+          "title": "Algorithmic Strategies",
+          "sections": [
+            { "id": "mcq", "label": "Part I — MCQ", "count": 10 },
+            { "id": "very_short", "label": "Part II — Very Short", "count": 5 },
+            { "id": "short", "label": "Part III — Short Answer", "count": 5 },
+            { "id": "detail", "label": "Part IV — Detail Answer", "count": 4 }
+          ]
+        },
+        {
+          "id": "cs-5",
+          "number": 5,
+          "title": "Python — Variables and Operators",
+          "sections": [
+            { "id": "mcq", "label": "Part I — MCQ", "count": 10 },
+            { "id": "very_short", "label": "Part II — Very Short", "count": 5 },
+            { "id": "short", "label": "Part III — Short Answer", "count": 4 },
+            { "id": "detail", "label": "Part IV — Detail Answer", "count": 3 }
+          ]
+        },
+        {
+          "id": "cs-6",
+          "number": 6,
+          "title": "Control Structures",
+          "sections": [
+            { "id": "mcq", "label": "Part I — MCQ", "count": 10 },
+            { "id": "very_short", "label": "Part II — Very Short", "count": 5 },
+            { "id": "short", "label": "Part III — Short Answer", "count": 4 },
+            { "id": "detail", "label": "Part IV — Detail Answer", "count": 3 }
+          ]
+        },
+        {
+          "id": "cs-7",
+          "number": 7,
+          "title": "Python Functions",
+          "sections": [
+            { "id": "mcq", "label": "Part I — MCQ", "count": 10 },
+            { "id": "very_short", "label": "Part II — Very Short", "count": 5 },
+            { "id": "short", "label": "Part III — Short Answer", "count": 4 },
+            { "id": "detail", "label": "Part IV — Detail Answer", "count": 4 }
+          ]
+        },
+        {
+          "id": "cs-8",
+          "number": 8,
+          "title": "Strings and String Manipulation",
+          "sections": [
+            { "id": "mcq", "label": "Part I — MCQ", "count": 10 },
+            { "id": "very_short", "label": "Part II — Very Short", "count": 5 },
+            { "id": "short", "label": "Part III — Short Answer", "count": 4 },
+            { "id": "detail", "label": "Part IV — Detail Answer", "count": 3 }
+          ]
+        },
+        {
+          "id": "cs-9",
+          "number": 9,
+          "title": "Lists, Tuples, Sets and Dictionary",
+          "sections": [
+            { "id": "mcq", "label": "Part I — MCQ", "count": 10 },
+            { "id": "very_short", "label": "Part II — Very Short", "count": 5 },
+            { "id": "short", "label": "Part III — Short Answer", "count": 5 },
+            { "id": "detail", "label": "Part IV — Detail Answer", "count": 4 }
+          ]
+        },
+        {
+          "id": "cs-10",
+          "number": 10,
+          "title": "Python Classes and Objects",
+          "sections": [
+            { "id": "mcq", "label": "Part I — MCQ", "count": 10 },
+            { "id": "very_short", "label": "Part II — Very Short", "count": 5 },
+            { "id": "short", "label": "Part III — Short Answer", "count": 4 },
+            { "id": "detail", "label": "Part IV — Detail Answer", "count": 3 }
+          ]
+        },
+        {
+          "id": "cs-11",
+          "number": 11,
+          "title": "Database Concepts",
+          "sections": [
+            { "id": "mcq", "label": "Part I — MCQ", "count": 10 },
+            { "id": "very_short", "label": "Part II — Very Short", "count": 5 },
+            { "id": "short", "label": "Part III — Short Answer", "count": 5 },
+            { "id": "detail", "label": "Part IV — Detail Answer", "count": 4 }
+          ]
+        },
+        {
+          "id": "cs-12",
+          "number": 12,
+          "title": "Structured Query Language (SQL)",
+          "sections": [
+            { "id": "mcq", "label": "Part I — MCQ", "count": 10 },
+            { "id": "very_short", "label": "Part II — Very Short", "count": 5 },
+            { "id": "short", "label": "Part III — Short Answer", "count": 5 },
+            { "id": "detail", "label": "Part IV — Detail Answer", "count": 4 }
+          ]
+        },
+        {
+          "id": "cs-13",
+          "number": 13,
+          "title": "Python and CSV Files",
+          "sections": [
+            { "id": "mcq", "label": "Part I — MCQ", "count": 10 },
+            { "id": "very_short", "label": "Part II — Very Short", "count": 5 },
+            { "id": "short", "label": "Part III — Short Answer", "count": 4 },
+            { "id": "detail", "label": "Part IV — Detail Answer", "count": 3 }
+          ]
+        },
+        {
+          "id": "cs-14",
+          "number": 14,
+          "title": "Importing C++ Programs in Python",
+          "sections": [
+            { "id": "mcq", "label": "Part I — MCQ", "count": 10 },
+            { "id": "very_short", "label": "Part II — Very Short", "count": 5 },
+            { "id": "short", "label": "Part III — Short Answer", "count": 4 },
+            { "id": "detail", "label": "Part IV — Detail Answer", "count": 3 }
+          ]
+        },
+        {
+          "id": "cs-15",
+          "number": 15,
+          "title": "Data Manipulation Through SQL",
+          "sections": [
+            { "id": "mcq", "label": "Part I — MCQ", "count": 10 },
+            { "id": "very_short", "label": "Part II — Very Short", "count": 5 },
+            { "id": "short", "label": "Part III — Short Answer", "count": 4 },
+            { "id": "detail", "label": "Part IV — Detail Answer", "count": 3 }
+          ]
+        },
+        {
+          "id": "cs-16",
+          "number": 16,
+          "title": "Data Visualization Using Pyplot",
+          "sections": [
+            { "id": "mcq", "label": "Part I — MCQ", "count": 10 },
+            { "id": "very_short", "label": "Part II — Very Short", "count": 5 },
+            { "id": "short", "label": "Part III — Short Answer", "count": 4 },
+            { "id": "detail", "label": "Part IV — Detail Answer", "count": 3 }
+          ]
+        }
+      ]
+    }
+  ]
+}

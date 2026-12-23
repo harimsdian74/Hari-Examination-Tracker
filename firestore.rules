@@ -1,0 +1,197 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-\\.]+$');
+    }
+
+    function isValidSubject(s) {
+      return s in ['tamil', 'english', 'maths', 'physics', 'chemistry', 'cs'];
+    }
+
+    function isValidUsernameLookup(data) {
+      return data.keys().hasAll(['uid', 'email'])
+        && data.keys().hasOnly(['uid', 'email'])
+        && data.uid is string && data.uid == request.auth.uid
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.email == request.auth.token.email;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['name', 'username', 'email', 'className', 'section', 'theme', 'accent', 'textColor', 'motion', 'examDates'])
+        && data.keys().hasOnly(['name', 'username', 'email', 'phone', 'className', 'section', 'theme', 'accent', 'textColor', 'motion', 'examDates'])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.username is string && data.username.size() >= 2 && data.username.size() <= 40
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 24))
+        && data.className is string && data.className.size() >= 1 && data.className.size() <= 20
+        && data.section is string && data.section.size() >= 1 && data.section.size() <= 20
+        && data.theme in ['dark', 'light', 'system']
+        && data.accent in ['blue', 'purple', 'green', 'orange', 'pink']
+        && data.textColor in ['default', 'soft', 'warm', 'cool']
+        && data.motion is bool
+        && data.examDates is map && data.examDates.size() <= 10;
+    }
+
+    function isValidCopy(data) {
+      return data.keys().hasAll(['subject', 'name', 'chapterIds', 'createdAt'])
+        && data.keys().hasOnly(['subject', 'name', 'chapterIds', 'createdAt'])
+        && isValidSubject(data.subject)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && data.chapterIds is list && data.chapterIds.size() <= 60
+        && data.createdAt is number;
+    }
+
+    function isValidChapterTicks(data) {
+      return data.keys().hasAll(['done'])
+        && data.keys().hasOnly(['done'])
+        && data.done is map && data.done.size() <= 500;
+    }
+
+    function isValidExtra(data) {
+      return data.keys().hasAll(['subject', 'chapterId', 'name', 'createdAt'])
+        && data.keys().hasOnly(['subject', 'chapterId', 'section', 'title', 'name', 'createdAt'])
+        && isValidSubject(data.subject)
+        && data.chapterId is string && data.chapterId.size() >= 1 && data.chapterId.size() <= 64
+        && (!('section' in data) || (data.section is string && data.section.size() <= 80))
+        && (!('title' in data) || (data.title is string && data.title.size() <= 120))
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 240
+        && data.createdAt is number;
+    }
+
+    function isValidPlan(data) {
+      return data.keys().hasAll(['date', 'title', 'subjects', 'description', 'items', 'createdAt'])
+        && data.keys().hasOnly(['date', 'title', 'subjects', 'start', 'end', 'description', 'items', 'createdAt'])
+        && data.date is string && data.date.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.subjects is list && data.subjects.size() <= 10
+        && (!('start' in data) || (data.start is string && data.start.size() <= 10))
+        && (!('end' in data) || (data.end is string && data.end.size() <= 10))
+        && data.description is string && data.description.size() <= 600
+        && data.items is list && data.items.size() <= 200
+        && data.createdAt is number;
+    }
+
+    function isValidSession(data) {
+      return data.keys().hasAll(['date', 'mode', 'minutes', 'startedAt'])
+        && data.keys().hasOnly(['date', 'mode', 'minutes', 'startedAt', 'questionCount'])
+        && data.date is string && data.date.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.mode in ['short', 'long', 'questions']
+        && data.minutes is number && data.minutes >= 0 && data.minutes <= 720
+        && data.startedAt is number
+        && (!('questionCount' in data) || (data.questionCount is number && data.questionCount >= 0 && data.questionCount <= 500));
+    }
+
+    function isValidExam(data) {
+      return data.keys().hasAll(['name', 'month', 'max', 'marks', 'total', 'createdAt'])
+        && data.keys().hasOnly(['name', 'month', 'max', 'marks', 'total', 'createdAt'])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.month is string && data.month.matches('^\\d{4}-\\d{2}$')
+        && data.max is number && data.max >= 1 && data.max <= 1000
+        && data.marks is map && data.marks.size() <= 10
+        && data.total is number && data.total >= 0 && data.total <= 6000
+        && data.createdAt is number;
+    }
+
+    function isValidToken(data) {
+      return data.keys().hasAll(['createdAt'])
+        && data.keys().hasOnly(['createdAt'])
+        && data.createdAt is number;
+    }
+
+    // Username lookup: single-doc get only (no list scraping)
+    match /usernames/{name} {
+      allow get: if isValidId(name);
+      allow list: if false;
+      allow create: if isSignedIn() && isValidId(name) && isValidUsernameLookup(incoming());
+      allow update: if false;
+      allow delete: if isSignedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // Private per-user data tree
+    match /users/{uid} {
+      allow get: if isOwner(uid) && isValidId(uid);
+      allow list: if false;
+      allow create: if isOwner(uid) && isValidId(uid) && isValidUserProfile(incoming());
+      allow update: if isOwner(uid) && isValidId(uid) && isValidUserProfile(incoming())
+        && incoming().email == resource.data.email;
+      allow delete: if isOwner(uid) && isValidId(uid);
+
+      match /copies/{copyId} {
+        allow get: if isOwner(uid) && isValidId(copyId);
+        allow list: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidId(copyId) && isValidCopy(incoming());
+        allow update: if isOwner(uid) && isValidId(copyId) && isValidCopy(incoming())
+          && incoming().createdAt == resource.data.createdAt
+          && incoming().subject == resource.data.subject;
+        allow delete: if isOwner(uid) && isValidId(copyId);
+
+        match /ticks/{chapterId} {
+          allow get: if isOwner(uid) && isValidId(chapterId);
+          allow list: if isOwner(uid);
+          allow create, update: if isOwner(uid) && isValidId(chapterId) && isValidChapterTicks(incoming());
+          allow delete: if isOwner(uid) && isValidId(chapterId);
+        }
+      }
+
+      match /extras/{extraId} {
+        allow get: if isOwner(uid) && isValidId(extraId);
+        allow list: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidId(extraId) && isValidExtra(incoming());
+        allow update: if isOwner(uid) && isValidId(extraId) && isValidExtra(incoming())
+          && incoming().createdAt == resource.data.createdAt;
+        allow delete: if isOwner(uid) && isValidId(extraId);
+      }
+
+      match /plans/{planId} {
+        allow get: if isOwner(uid) && isValidId(planId);
+        allow list: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidId(planId) && isValidPlan(incoming());
+        allow update: if isOwner(uid) && isValidId(planId) && isValidPlan(incoming())
+          && incoming().createdAt == resource.data.createdAt;
+        allow delete: if isOwner(uid) && isValidId(planId);
+      }
+
+      match /sessions/{sessionId} {
+        allow get: if isOwner(uid) && isValidId(sessionId);
+        allow list: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidId(sessionId) && isValidSession(incoming());
+        allow update: if false;
+        allow delete: if isOwner(uid) && isValidId(sessionId);
+      }
+
+      match /exams/{examId} {
+        allow get: if isOwner(uid) && isValidId(examId);
+        allow list: if isOwner(uid);
+        allow create: if isOwner(uid) && isValidId(examId) && isValidExam(incoming());
+        allow update: if isOwner(uid) && isValidId(examId) && isValidExam(incoming())
+          && incoming().createdAt == resource.data.createdAt;
+        allow delete: if isOwner(uid) && isValidId(examId);
+      }
+
+      match /tokens/{tokenId} {
+        allow get: if isOwner(uid) && isValidId(tokenId);
+        allow list: if isOwner(uid);
+        allow create, update: if isOwner(uid) && isValidId(tokenId) && isValidToken(incoming());
+        allow delete: if isOwner(uid) && isValidId(tokenId);
+      }
+    }
+  }
+}

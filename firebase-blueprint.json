@@ -1,0 +1,158 @@
+{
+  "entities": {
+    "UsernameLookup": {
+      "title": "UsernameLookup",
+      "description": "Maps a lowercase username to a user UID and email for sign-in lookup.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 }
+      },
+      "required": ["uid", "email"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user study profile and preferences.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "username": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-z0-9_\\.]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "className": { "type": "string", "maxLength": 20 },
+        "section": { "type": "string", "maxLength": 20 },
+        "theme": { "type": "string", "enum": ["dark", "light", "system"] },
+        "accent": { "type": "string", "enum": ["blue", "purple", "green", "orange", "pink"] },
+        "textColor": { "type": "string", "enum": ["default", "soft", "warm", "cool"] },
+        "motion": { "type": "boolean" },
+        "examDates": { "type": "object" }
+      },
+      "required": ["name", "username", "email", "className", "section", "theme", "accent", "textColor", "motion", "examDates"]
+    },
+    "SubjectCopy": {
+      "title": "SubjectCopy",
+      "description": "A named copy of a subject with selected chapters and independent ticks.",
+      "type": "object",
+      "properties": {
+        "subject": { "type": "string", "enum": ["tamil", "english", "maths", "physics", "chemistry", "cs"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "chapterIds": { "type": "array" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["subject", "name", "chapterIds", "createdAt"]
+    },
+    "ChapterTicks": {
+      "title": "ChapterTicks",
+      "description": "Map of questionKey to epoch millisecond tick timestamp for one chapter.",
+      "type": "object",
+      "properties": {
+        "done": { "type": "object" }
+      },
+      "required": ["done"]
+    },
+    "ExtraQuestion": {
+      "title": "ExtraQuestion",
+      "description": "Private custom question added by the student inside a chapter.",
+      "type": "object",
+      "properties": {
+        "subject": { "type": "string", "enum": ["tamil", "english", "maths", "physics", "chemistry", "cs"] },
+        "chapterId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "section": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 120 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["subject", "chapterId", "name", "createdAt"]
+    },
+    "StudyPlan": {
+      "title": "StudyPlan",
+      "description": "Daily study plan with subjects, optional time range, and hand-picked question items.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subjects": { "type": "array" },
+        "start": { "type": "string", "maxLength": 10 },
+        "end": { "type": "string", "maxLength": 10 },
+        "description": { "type": "string", "maxLength": 600 },
+        "items": { "type": "array" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["date", "title", "subjects", "description", "items", "createdAt"]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "Completed focus timer session logged for the calendar and analytics.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "mode": { "type": "string", "enum": ["short", "long", "questions"] },
+        "minutes": { "type": "number" },
+        "startedAt": { "type": "number" },
+        "questionCount": { "type": "number" }
+      },
+      "required": ["date", "mode", "minutes", "startedAt"]
+    },
+    "ExamRecord": {
+      "title": "ExamRecord",
+      "description": "Private exam marks record across all six Class 12 subjects.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "month": { "type": "string", "pattern": "^\\d{4}-\\d{2}$", "maxLength": 7 },
+        "max": { "type": "number" },
+        "marks": { "type": "object" },
+        "total": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["name", "month", "max", "marks", "total", "createdAt"]
+    },
+    "PushToken": {
+      "title": "PushToken",
+      "description": "FCM web push registration token belonging to the user.",
+      "type": "object",
+      "properties": {
+        "createdAt": { "type": "number" }
+      },
+      "required": ["createdAt"]
+    }
+  },
+  "firestore": {
+    "/usernames/{name}": {
+      "schema": { "$ref": "#/entities/UsernameLookup" },
+      "description": "Username-to-email lookup document (single-doc get only, no listing)."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and appearance/exam-date settings."
+    },
+    "/users/{uid}/copies/{copyId}": {
+      "schema": { "$ref": "#/entities/SubjectCopy" },
+      "description": "Main and custom named subject copies."
+    },
+    "/users/{uid}/copies/{copyId}/ticks/{chapterId}": {
+      "schema": { "$ref": "#/entities/ChapterTicks" },
+      "description": "Ticked question timestamps per chapter for a copy."
+    },
+    "/users/{uid}/extras/{extraId}": {
+      "schema": { "$ref": "#/entities/ExtraQuestion" },
+      "description": "Private user-added questions (including Tamil/English builder entries)."
+    },
+    "/users/{uid}/plans/{planId}": {
+      "schema": { "$ref": "#/entities/StudyPlan" },
+      "description": "Daily planner entries."
+    },
+    "/users/{uid}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/FocusSession" },
+      "description": "Focus timer history."
+    },
+    "/users/{uid}/exams/{examId}": {
+      "schema": { "$ref": "#/entities/ExamRecord" },
+      "description": "Private exam marks records."
+    },
+    "/users/{uid}/tokens/{tokenId}": {
+      "schema": { "$ref": "#/entities/PushToken" },
+      "description": "FCM web push tokens for scheduled reminders."
+    }
+  }
+}
