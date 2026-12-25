@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppProvider, useApp } from './context/AppContext';
+import { AnalyzerProvider } from './context/AnalyzerContext';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { AppShell } from './components/layout/AppShell';
 import { LoginPage } from './pages/LoginPage';
@@ -15,6 +16,19 @@ import { AnalysisPage } from './pages/AnalysisPage';
 import { ExamRecordsPage } from './pages/ExamRecordsPage';
 import { TimetablePage } from './pages/TimetablePage';
 import { SettingsPage } from './pages/SettingsPage';
+import { AnalyzerDashboardPage } from './pages/analyzer/AnalyzerDashboardPage';
+import { SubjectManagementPage } from './pages/analyzer/SubjectManagementPage';
+import { ChapterManagementPage } from './pages/analyzer/ChapterManagementPage';
+import { PaperImportPage } from './pages/analyzer/PaperImportPage';
+import { QuestionBankPage } from './pages/analyzer/QuestionBankPage';
+import { RepeatedQuestionsPage } from './pages/analyzer/RepeatedQuestionsPage';
+import { ChapterMarksPage } from './pages/analyzer/ChapterMarksPage';
+import { MarksDistributionPage } from './pages/analyzer/MarksDistributionPage';
+import { YearComparisonPage } from './pages/analyzer/YearComparisonPage';
+import { TrendAnalyzerPage } from './pages/analyzer/TrendAnalyzerPage';
+import { AiAnalystChatPage } from './pages/analyzer/AiAnalystChatPage';
+import { ReportsPage } from './pages/analyzer/ReportsPage';
+import { AnalyzerSettingsPage } from './pages/analyzer/AnalyzerSettingsPage';
 
 function ProtectedShell({ children }: { children: ReactNode }) {
   const { authReady, isAuthenticated } = useApp();
@@ -141,6 +155,110 @@ function AppRoutes() {
           </ProtectedShell>
         }
       />
+      <Route
+        path="/analyzer"
+        element={
+          <ProtectedShell>
+            <AnalyzerDashboardPage />
+          </ProtectedShell>
+        }
+      />
+      <Route
+        path="/analyzer/subjects"
+        element={
+          <ProtectedShell>
+            <SubjectManagementPage />
+          </ProtectedShell>
+        }
+      />
+      <Route
+        path="/analyzer/chapters"
+        element={
+          <ProtectedShell>
+            <ChapterManagementPage />
+          </ProtectedShell>
+        }
+      />
+      <Route
+        path="/analyzer/import"
+        element={
+          <ProtectedShell>
+            <PaperImportPage />
+          </ProtectedShell>
+        }
+      />
+      <Route
+        path="/analyzer/questions"
+        element={
+          <ProtectedShell>
+            <QuestionBankPage />
+          </ProtectedShell>
+        }
+      />
+      <Route
+        path="/analyzer/repeats"
+        element={
+          <ProtectedShell>
+            <RepeatedQuestionsPage />
+          </ProtectedShell>
+        }
+      />
+      <Route
+        path="/analyzer/chapter-marks"
+        element={
+          <ProtectedShell>
+            <ChapterMarksPage />
+          </ProtectedShell>
+        }
+      />
+      <Route
+        path="/analyzer/marks-distribution"
+        element={
+          <ProtectedShell>
+            <MarksDistributionPage />
+          </ProtectedShell>
+        }
+      />
+      <Route
+        path="/analyzer/compare"
+        element={
+          <ProtectedShell>
+            <YearComparisonPage />
+          </ProtectedShell>
+        }
+      />
+      <Route
+        path="/analyzer/trends"
+        element={
+          <ProtectedShell>
+            <TrendAnalyzerPage />
+          </ProtectedShell>
+        }
+      />
+      <Route
+        path="/analyzer/chat"
+        element={
+          <ProtectedShell>
+            <AiAnalystChatPage />
+          </ProtectedShell>
+        }
+      />
+      <Route
+        path="/analyzer/reports"
+        element={
+          <ProtectedShell>
+            <ReportsPage />
+          </ProtectedShell>
+        }
+      />
+      <Route
+        path="/analyzer/settings"
+        element={
+          <ProtectedShell>
+            <AnalyzerSettingsPage />
+          </ProtectedShell>
+        }
+      />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
@@ -150,9 +268,11 @@ export default function App() {
   return (
     <ErrorBoundary>
       <AppProvider>
-        <BrowserRouter>
-          <AppRoutes />
-        </BrowserRouter>
+        <AnalyzerProvider>
+          <BrowserRouter>
+            <AppRoutes />
+          </BrowserRouter>
+        </AnalyzerProvider>
       </AppProvider>
     </ErrorBoundary>
   );

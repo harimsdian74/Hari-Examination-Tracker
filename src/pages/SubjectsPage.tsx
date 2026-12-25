@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Atom, BookA, Calculator, Code2, FlaskConical, Languages, Plus, ChevronRight, X } from 'lucide-react';
+import { ArrowLeft, Atom, BarChart3, BookA, Calculator, Code2, FlaskConical, Languages, Plus, ChevronRight, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { SEED_DATA } from '../lib/localStore';
 import type { SubjectId } from '../types';
@@ -68,14 +68,23 @@ export function SubjectsPage() {
               Choose a subject to tick book-back questions, add private notes, or start a revision copy.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => openCopyModal('physics')}
-            className="min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 text-sm font-semibold text-white hover:bg-[var(--accent-hover)] transition-colors whitespace-nowrap"
-          >
-            <Plus className="w-4 h-4" />
-            New copy
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              to="/analysis?tab=subjects"
+              className="min-h-[44px] inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 text-sm font-semibold text-[var(--text)] hover:bg-[var(--surface-elevated)] transition-colors whitespace-nowrap"
+            >
+              <BarChart3 className="w-4 h-4 text-[var(--accent)]" />
+              Subject analytics
+            </Link>
+            <button
+              type="button"
+              onClick={() => openCopyModal('physics')}
+              className="min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 text-sm font-semibold text-white hover:bg-[var(--accent-hover)] transition-colors whitespace-nowrap"
+            >
+              <Plus className="w-4 h-4" />
+              New copy
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -218,11 +227,20 @@ export function SubjectsPage() {
               {activeCopy ? ` · Copy: ${activeCopy.name}` : ' · Main progress'}
             </p>
           </div>
-          <div className="w-full sm:w-48 h-2.5 rounded-full bg-[var(--surface-elevated)] overflow-hidden">
-            <div
-              className="h-full rounded-full transition-all duration-300"
-              style={{ width: `${subjectProg.percentage}%`, backgroundColor: activeSubject.color }}
-            />
+          <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+            <Link
+              to={`/analysis?tab=subjects&subject=${activeSubject.id}`}
+              className="min-h-[38px] inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-elevated)] transition-colors whitespace-nowrap"
+            >
+              <BarChart3 className="w-3.5 h-3.5 text-[var(--accent)]" />
+              View analytics
+            </Link>
+            <div className="flex-1 sm:w-48 h-2.5 rounded-full bg-[var(--surface-elevated)] overflow-hidden min-w-[120px]">
+              <div
+                className="h-full rounded-full transition-all duration-300"
+                style={{ width: `${subjectProg.percentage}%`, backgroundColor: activeSubject.color }}
+              />
+            </div>
           </div>
         </div>
       </div>

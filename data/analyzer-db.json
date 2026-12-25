@@ -1,0 +1,662 @@
+{
+  "version": 1,
+  "users": [
+    {
+      "id": "user-owner-admin",
+      "name": "Hari (Administrator)",
+      "email": "hariharan2009118@gmail.com",
+      "role": "admin",
+      "active": true,
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "tamil",
+      "name": "Tamil",
+      "code": "TAM",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "color": "#EC4899",
+      "defaultMaxMarks": 90,
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "english",
+      "name": "English",
+      "code": "ENG",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "color": "#8B5CF6",
+      "defaultMaxMarks": 90,
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "maths",
+      "name": "Mathematics",
+      "code": "MAT",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "color": "#F59E0B",
+      "defaultMaxMarks": 90,
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "physics",
+      "name": "Physics",
+      "code": "PHY",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "color": "#3B82F6",
+      "defaultMaxMarks": 70,
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "chemistry",
+      "name": "Chemistry",
+      "code": "CHE",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "color": "#10B981",
+      "defaultMaxMarks": 70,
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "cs",
+      "name": "Computer Science",
+      "code": "CS",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "color": "#06B6D4",
+      "defaultMaxMarks": 70,
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "tam-1",
+      "subjectId": "tamil",
+      "number": 1,
+      "name": "இயல் 1 — உயிரினும் ஓம்பப் படும்",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "tam-2",
+      "subjectId": "tamil",
+      "number": 2,
+      "name": "இயல் 2 — பெய்யெனப் பெய்யும் மழை",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "tam-3",
+      "subjectId": "tamil",
+      "number": 3,
+      "name": "இயல் 3 — சுற்றத்தார் கண்ணே உள",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "tam-4",
+      "subjectId": "tamil",
+      "number": 4,
+      "name": "இயல் 4 — செல்வத்துள் எல்லாம் தலை",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "tam-5",
+      "subjectId": "tamil",
+      "number": 5,
+      "name": "இயல் 5 — நாடென்ப நாட்டின் தலை",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "tam-6",
+      "subjectId": "tamil",
+      "number": 6,
+      "name": "இயல் 6 — சிற்பிகள் செதுக்கும்",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "tam-7",
+      "subjectId": "tamil",
+      "number": 7,
+      "name": "இயல் 7 — அறிவியல் உலகம்",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "tam-8",
+      "subjectId": "tamil",
+      "number": 8,
+      "name": "இயல் 8 — எல்லா உயிரும் தொழும்",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "eng-1",
+      "subjectId": "english",
+      "number": 1,
+      "name": "Unit 1 — Two Gentlemen of Verona",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "eng-2",
+      "subjectId": "english",
+      "number": 2,
+      "name": "Unit 2 — A Nice Cup of Tea",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "eng-3",
+      "subjectId": "english",
+      "number": 3,
+      "name": "Unit 3 — In Celebration of Being Alive",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "eng-4",
+      "subjectId": "english",
+      "number": 4,
+      "name": "Unit 4 — The Summit",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "eng-5",
+      "subjectId": "english",
+      "number": 5,
+      "name": "Unit 5 — The Chair",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "eng-6",
+      "subjectId": "english",
+      "number": 6,
+      "name": "Unit 6 — On the Rule of the Road",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "phy-1",
+      "subjectId": "physics",
+      "number": 1,
+      "name": "Electrostatics",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "phy-2",
+      "subjectId": "physics",
+      "number": 2,
+      "name": "Current Electricity",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "phy-3",
+      "subjectId": "physics",
+      "number": 3,
+      "name": "Magnetism and Magnetic Effects of Electric Current",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "phy-4",
+      "subjectId": "physics",
+      "number": 4,
+      "name": "Electromagnetic Induction and Alternating Current",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "phy-5",
+      "subjectId": "physics",
+      "number": 5,
+      "name": "Electromagnetic Waves",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "phy-6",
+      "subjectId": "physics",
+      "number": 6,
+      "name": "Ray Optics",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "phy-7",
+      "subjectId": "physics",
+      "number": 7,
+      "name": "Wave Optics",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "phy-8",
+      "subjectId": "physics",
+      "number": 8,
+      "name": "Dual Nature of Radiation and Matter",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "phy-9",
+      "subjectId": "physics",
+      "number": 9,
+      "name": "Atomic and Nuclear Physics",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "phy-10",
+      "subjectId": "physics",
+      "number": 10,
+      "name": "Electronics and Communication",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "phy-11",
+      "subjectId": "physics",
+      "number": 11,
+      "name": "Recent Developments in Physics",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "che-1",
+      "subjectId": "chemistry",
+      "number": 1,
+      "name": "Metallurgy",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "che-2",
+      "subjectId": "chemistry",
+      "number": 2,
+      "name": "p-Block Elements — I",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "che-3",
+      "subjectId": "chemistry",
+      "number": 3,
+      "name": "p-Block Elements — II",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "che-4",
+      "subjectId": "chemistry",
+      "number": 4,
+      "name": "Transition and Inner Transition Elements",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "che-5",
+      "subjectId": "chemistry",
+      "number": 5,
+      "name": "Coordination Chemistry",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "che-6",
+      "subjectId": "chemistry",
+      "number": 6,
+      "name": "Solid State",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "che-7",
+      "subjectId": "chemistry",
+      "number": 7,
+      "name": "Chemical Kinetics",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "che-8",
+      "subjectId": "chemistry",
+      "number": 8,
+      "name": "Ionic Equilibrium",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "che-9",
+      "subjectId": "chemistry",
+      "number": 9,
+      "name": "Electro Chemistry",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "che-10",
+      "subjectId": "chemistry",
+      "number": 10,
+      "name": "Surface Chemistry",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "che-11",
+      "subjectId": "chemistry",
+      "number": 11,
+      "name": "Hydroxy Compounds and Ethers",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "che-12",
+      "subjectId": "chemistry",
+      "number": 12,
+      "name": "Carbonyl Compounds and Carboxylic Acids",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "che-13",
+      "subjectId": "chemistry",
+      "number": 13,
+      "name": "Organic Nitrogen Compounds",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "che-14",
+      "subjectId": "chemistry",
+      "number": 14,
+      "name": "Biomolecules",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "che-15",
+      "subjectId": "chemistry",
+      "number": 15,
+      "name": "Chemistry in Everyday Life",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "cs-1",
+      "subjectId": "cs",
+      "number": 1,
+      "name": "Function",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "cs-2",
+      "subjectId": "cs",
+      "number": 2,
+      "name": "Data Abstraction",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "cs-3",
+      "subjectId": "cs",
+      "number": 3,
+      "name": "Scoping",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "cs-4",
+      "subjectId": "cs",
+      "number": 4,
+      "name": "Algorithmic Strategies",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "cs-5",
+      "subjectId": "cs",
+      "number": 5,
+      "name": "Python — Variables and Operators",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "cs-6",
+      "subjectId": "cs",
+      "number": 6,
+      "name": "Control Structures",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "cs-7",
+      "subjectId": "cs",
+      "number": 7,
+      "name": "Python Functions",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "cs-8",
+      "subjectId": "cs",
+      "number": 8,
+      "name": "Strings and String Manipulation",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "cs-9",
+      "subjectId": "cs",
+      "number": 9,
+      "name": "Lists, Tuples, Sets and Dictionary",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "cs-10",
+      "subjectId": "cs",
+      "number": 10,
+      "name": "Python Classes and Objects",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "cs-11",
+      "subjectId": "cs",
+      "number": 11,
+      "name": "Database Concepts",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "cs-12",
+      "subjectId": "cs",
+      "number": 12,
+      "name": "Structured Query Language (SQL)",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "cs-13",
+      "subjectId": "cs",
+      "number": 13,
+      "name": "Python and CSV Files",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "cs-14",
+      "subjectId": "cs",
+      "number": 14,
+      "name": "Importing C++ Programs in Python",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "cs-15",
+      "subjectId": "cs",
+      "number": 15,
+      "name": "Data Manipulation Through SQL",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    },
+    {
+      "id": "cs-16",
+      "subjectId": "cs",
+      "number": 16,
+      "name": "Data Visualization Using Pyplot",
+      "altNames": [],
+      "syllabusVersion": "TN-Class12-2025",
+      "createdAt": "2026-12-23T07:35:57.814Z",
+      "updatedAt": "2026-12-23T07:35:57.814Z"
+    }
+  ],
+  "topics": [],
+  "documents": [],
+  "questions": [],
+  "appearances": [],
+  "repeatGroups": [],
+  "similarityMatches": [],
+  "corrections": [],
+  "jobs": [],
+  "reportHistory": [],
+  "modelConfig": {
+    "flashModel": "gemini-helium",
+    "proModel": "gemini-helium",
+    "flashThinkingLevel": "low",
+    "proThinkingLevel": "high",
+    "autoReanalyzeOnUpload": true,
+    "strictSyllabusMapping": true
+  },
+  "lastRecalculatedAt": "2026-12-23T07:35:58.617Z"
+}

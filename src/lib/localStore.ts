@@ -16,6 +16,11 @@ export function getDefaultExamDates(): Record<SubjectId, string> {
 }
 
 export function createDefaultProfile(overrides?: Partial<UserProfile>): UserProfile {
+  const prefersReduced =
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false;
+
   return {
     uid: 'local-workspace',
     name: 'Student',
@@ -27,7 +32,7 @@ export function createDefaultProfile(overrides?: Partial<UserProfile>): UserProf
     theme: 'dark',
     accent: 'blue',
     textColor: 'default',
-    motion: true,
+    motion: !prefersReduced,
     examDates: getDefaultExamDates(),
     isLocalGuest: true,
     emailVerified: false,

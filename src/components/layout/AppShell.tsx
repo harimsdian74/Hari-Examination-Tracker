@@ -5,13 +5,26 @@ import {
   BookOpen,
   CalendarClock,
   CalendarDays,
+  ChevronDown,
   Clock,
+  Database,
+  FileBarChart2,
+  FileSpreadsheet,
+  FileUp,
+  FolderKanban,
+  GitCompare,
   Home,
   LayoutGrid,
+  ListTree,
   LogOut,
   Menu,
+  MessageSquare,
   Layers,
+  PieChart,
+  Repeat,
   Settings,
+  Sliders,
+  Sparkles,
   Trophy,
   WifiOff,
   X,
@@ -36,9 +49,26 @@ const NAV_ITEMS = [
   { to: '/settings', label: 'Settings', icon: Settings },
 ];
 
+const ANALYZER_NAV_ITEMS = [
+  { to: '/analyzer', label: 'AI Trend Analyzer', icon: Sparkles, end: true },
+  { to: '/analyzer/import', label: 'AI Paper Import', icon: FileUp },
+  { to: '/analyzer/subjects', label: 'Subject Management', icon: FolderKanban },
+  { to: '/analyzer/chapters', label: 'Chapter Management', icon: ListTree },
+  { to: '/analyzer/questions', label: 'Question Bank', icon: Database },
+  { to: '/analyzer/repeats', label: 'Repeated Questions', icon: Repeat },
+  { to: '/analyzer/chapter-marks', label: 'Chapter-Wise Marks', icon: FileSpreadsheet },
+  { to: '/analyzer/marks-distribution', label: 'Marks Distribution', icon: PieChart },
+  { to: '/analyzer/compare', label: 'Year Comparison', icon: GitCompare },
+  { to: '/analyzer/trends', label: 'Study Priority', icon: BarChart3 },
+  { to: '/analyzer/chat', label: 'Hari AI Analyst', icon: MessageSquare },
+  { to: '/analyzer/reports', label: 'Reports', icon: FileBarChart2 },
+  { to: '/analyzer/settings', label: 'Analyzer Settings', icon: Sliders },
+];
+
 export function AppShell({ children }: { children: ReactNode }) {
   const { data, isLocalGuest, signOutUser, toast } = useApp();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [analyzerOpen, setAnalyzerOpen] = useState(true);
   const isOnline = useOnlineStatus();
   const navigate = useNavigate();
   const now = useNowTick();
@@ -72,17 +102,51 @@ export function AppShell({ children }: { children: ReactNode }) {
             end={end}
             onClick={() => setDrawerOpen(false)}
             className={({ isActive }) =>
-              `min-h-[44px] flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[15px] font-medium transition-colors whitespace-nowrap ${
+              `min-h-[42px] flex items-center gap-3 rounded-xl px-3.5 py-2 text-[14px] font-medium transition-colors whitespace-nowrap ${
                 isActive
                   ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
                   : 'text-[var(--text-muted)] hover:bg-[var(--surface-elevated)] hover:text-[var(--text)]'
               }`
             }
           >
-            <Icon className="w-[18px] h-[18px] shrink-0" />
+            <Icon className="w-[17px] h-[17px] shrink-0" />
             <span className="truncate">{label}</span>
           </NavLink>
         ))}
+
+        <div className="pt-3 mt-3 border-t border-[var(--border)]">
+          <button
+            type="button"
+            onClick={() => setAnalyzerOpen((o) => !o)}
+            className="w-full min-h-[38px] flex items-center justify-between px-3.5 py-1.5 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
+            aria-expanded={analyzerOpen}
+          >
+            <span>AI Paper Analyzer</span>
+            <ChevronDown className={`w-4 h-4 transition-transform ${analyzerOpen ? 'rotate-180' : ''}`} />
+          </button>
+          {analyzerOpen && (
+            <div className="mt-1 space-y-0.5">
+              {ANALYZER_NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  end={end}
+                  onClick={() => setDrawerOpen(false)}
+                  className={({ isActive }) =>
+                    `min-h-[40px] flex items-center gap-3 rounded-xl px-3.5 py-2 text-[13.5px] font-medium transition-colors whitespace-nowrap ${
+                      isActive
+                        ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                        : 'text-[var(--text-muted)] hover:bg-[var(--surface-elevated)] hover:text-[var(--text)]'
+                    }`
+                  }
+                >
+                  <Icon className="w-[16px] h-[16px] shrink-0" />
+                  <span className="truncate">{label}</span>
+                </NavLink>
+              ))}
+            </div>
+          )}
+        </div>
       </nav>
 
       <div className="border-t border-[var(--border)] p-4 space-y-3">

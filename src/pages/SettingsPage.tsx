@@ -199,9 +199,9 @@ export function SettingsPage() {
 
         <label className="flex items-center justify-between gap-4 pt-2 border-t border-[var(--border)] cursor-pointer">
           <div>
-            <p className="text-sm font-medium text-[var(--text)]">3D and animations</p>
+            <p className="text-sm font-medium text-[var(--text)]">3D and motion</p>
             <p className="text-xs text-[var(--text-muted)]">
-              Turn off the 3D globe, floating books, particles, and scroll reveals for faster performance.
+              Turn off the 3D Earth cutaway, starfield, smooth jelly scrolling, and depth animations for faster performance and reduced motion.
             </p>
           </div>
           <input

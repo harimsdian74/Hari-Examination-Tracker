@@ -88,13 +88,15 @@ export function LoginPage() {
     setError('');
     setInfo('');
     if (!email.trim()) {
-      setError('Enter your email address to receive a reset link.');
+      setError('Enter your registered email address or username to receive a reset link.');
       return;
     }
     setBusy(true);
     try {
       await sendPasswordReset(email);
-      setInfo('Password reset link sent. Check your inbox.');
+      setInfo(
+        'Reset link requested. Note: Firebase sends a reset link (not a 6-digit OTP code). Check Inbox, Spam/Junk, and Promotions. If nothing arrives, make sure this account uses Email & Password (not Google Sign-In only) and verify your Custom SMTP uses a 16-character Gmail App Password.'
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to send reset email.');
     } finally {
@@ -301,6 +303,9 @@ export function LoginPage() {
                     <button
                       type="button"
                       onClick={() => {
+                        if (identifier.trim() && !email.trim()) {
+                          setEmail(identifier.trim());
+                        }
                         setTab('forgot');
                         setError('');
                         setInfo('');
@@ -462,24 +467,26 @@ export function LoginPage() {
 
             {tab === 'forgot' && (
               <form onSubmit={handleForgot} className="space-y-4">
-                <p className="text-sm text-[var(--text-muted)]">
-                  Enter your registered email and we will send a password reset link.
+                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                  Enter your registered email or username. Firebase will email you a <strong className="text-[var(--text)]">password reset link</strong> (not a 6-digit OTP code).
                 </p>
                 <div>
                   <label htmlFor="fp-email" className="block text-sm font-medium mb-1.5">
-                    Email
+                    Email or username
                   </label>
                   <input
                     id="fp-email"
-                    type="email"
+                    type="text"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com or username"
+                    autoComplete="username"
                     required
                     className="min-h-[44px] w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 text-[15px]"
                   />
                 </div>
                 {error && <p className="text-sm text-red-500">{error}</p>}
-                {info && <p className="text-sm text-teal-500">{info}</p>}
+                {info && <p className="text-sm leading-relaxed text-teal-600 dark:text-teal-400">{info}</p>}
                 <button
                   type="submit"
                   disabled={busy}

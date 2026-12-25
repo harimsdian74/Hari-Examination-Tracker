@@ -201,9 +201,8 @@
           "number": 1,
           "title": "Metallurgy",
           "sections": [
-            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
-            { "id": "short", "label": "Short Answer", "count": 10 },
-            { "id": "long", "label": "Detail Answer", "count": 6 }
+            { "id": "mcq", "label": "Choose The Correct Answer", "count": 24 },
+            { "id": "short", "label": "Answer The Following Questions", "count": 16 }
           ]
         },
         {
@@ -211,9 +210,8 @@
           "number": 2,
           "title": "p-Block Elements — I",
           "sections": [
-            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
-            { "id": "short", "label": "Short Answer", "count": 12 },
-            { "id": "long", "label": "Detail Answer", "count": 7 }
+            { "id": "mcq", "label": "Choose The Correct Answer", "count": 18 },
+            { "id": "short", "label": "Answer The Following Questions", "count": 18 }
           ]
         },
         {
@@ -221,9 +219,8 @@
           "number": 3,
           "title": "p-Block Elements — II",
           "sections": [
-            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
-            { "id": "short", "label": "Short Answer", "count": 11 },
-            { "id": "long", "label": "Detail Answer", "count": 6 }
+            { "id": "mcq", "label": "Choose The Correct Answer", "count": 18 },
+            { "id": "short", "label": "Answer The Following Questions", "count": 23 }
           ]
         },
         {
@@ -231,9 +228,8 @@
           "number": 4,
           "title": "Transition and Inner Transition Elements",
           "sections": [
-            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
-            { "id": "short", "label": "Short Answer", "count": 10 },
-            { "id": "long", "label": "Detail Answer", "count": 6 }
+            { "id": "mcq", "label": "Choose The Correct Answer", "count": 19 },
+            { "id": "short", "label": "Answer The Following Questions", "count": 27 }
           ]
         },
         {
@@ -241,9 +237,8 @@
           "number": 5,
           "title": "Coordination Chemistry",
           "sections": [
-            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
-            { "id": "short", "label": "Short Answer", "count": 12 },
-            { "id": "long", "label": "Detail Answer", "count": 6 }
+            { "id": "mcq", "label": "Choose The Correct Answer", "count": 20 },
+            { "id": "short", "label": "Answer The Following Questions", "count": 25 }
           ]
         },
         {
@@ -251,10 +246,8 @@
           "number": 6,
           "title": "Solid State",
           "sections": [
-            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
-            { "id": "short", "label": "Short Answer", "count": 10 },
-            { "id": "long", "label": "Detail Answer", "count": 6 },
-            { "id": "numerical", "label": "Numerical Problems", "count": 5 }
+            { "id": "mcq", "label": "Choose The Correct Answer", "count": 23 },
+            { "id": "short", "label": "Answer The Following Questions", "count": 24 }
           ]
         },
         {
@@ -262,10 +255,8 @@
           "number": 7,
           "title": "Chemical Kinetics",
           "sections": [
-            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
-            { "id": "short", "label": "Short Answer", "count": 10 },
-            { "id": "long", "label": "Detail Answer", "count": 6 },
-            { "id": "numerical", "label": "Numerical Problems", "count": 6 }
+            { "id": "mcq", "label": "Choose The Correct Answer", "count": 25 },
+            { "id": "short", "label": "Answer The Following Questions", "count": 30 }
           ]
         },
         {
@@ -273,10 +264,8 @@
           "number": 8,
           "title": "Ionic Equilibrium",
           "sections": [
-            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
-            { "id": "short", "label": "Short Answer", "count": 10 },
-            { "id": "long", "label": "Detail Answer", "count": 5 },
-            { "id": "numerical", "label": "Numerical Problems", "count": 6 }
+            { "id": "mcq", "label": "Choose The Correct Answer", "count": 23 },
+            { "id": "short", "label": "Answer The Following Questions", "count": 27 }
           ]
         },
         {
@@ -284,10 +273,8 @@
           "number": 9,
           "title": "Electro Chemistry",
           "sections": [
-            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
-            { "id": "short", "label": "Short Answer", "count": 11 },
-            { "id": "long", "label": "Detail Answer", "count": 6 },
-            { "id": "numerical", "label": "Numerical Problems", "count": 6 }
+            { "id": "mcq", "label": "Choose The Correct Answer", "count": 25 },
+            { "id": "short", "label": "Answer The Following Questions", "count": 27 }
           ]
         },
         {
@@ -295,9 +282,8 @@
           "number": 10,
           "title": "Surface Chemistry",
           "sections": [
-            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
-            { "id": "short", "label": "Short Answer", "count": 12 },
-            { "id": "long", "label": "Detail Answer", "count": 5 }
+            { "id": "mcq", "label": "Choose The Correct Answer", "count": 20 },
+            { "id": "short", "label": "Answer The Following Questions", "count": 24 }
           ]
         },
         {
@@ -305,9 +291,8 @@
           "number": 11,
           "title": "Hydroxy Compounds and Ethers",
           "sections": [
-            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
-            { "id": "short", "label": "Short Answer", "count": 12 },
-            { "id": "long", "label": "Detail Answer", "count": 6 }
+            { "id": "mcq", "label": "Choose The Correct Answer", "count": 22 },
+            { "id": "short", "label": "Answer The Following Questions", "count": 25 }
           ]
         },
         {
@@ -315,9 +300,8 @@
           "number": 12,
           "title": "Carbonyl Compounds and Carboxylic Acids",
           "sections": [
-            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
-            { "id": "short", "label": "Short Answer", "count": 12 },
-            { "id": "long", "label": "Detail Answer", "count": 7 }
+            { "id": "mcq", "label": "Choose The Correct Answer", "count": 24 },
+            { "id": "short", "label": "Answer The Following Questions", "count": 15 }
           ]
         },
         {
@@ -325,9 +309,8 @@
           "number": 13,
           "title": "Organic Nitrogen Compounds",
           "sections": [
-            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
-            { "id": "short", "label": "Short Answer", "count": 11 },
-            { "id": "long", "label": "Detail Answer", "count": 6 }
+            { "id": "mcq", "label": "Choose The Correct Answer", "count": 25 },
+            { "id": "short", "label": "Answer The Following Questions", "count": 18 }
           ]
         },
         {
@@ -335,9 +318,8 @@
           "number": 14,
           "title": "Biomolecules",
           "sections": [
-            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
-            { "id": "short", "label": "Short Answer", "count": 10 },
-            { "id": "long", "label": "Detail Answer", "count": 5 }
+            { "id": "mcq", "label": "Choose The Correct Answer", "count": 25 },
+            { "id": "short", "label": "Answer The Following Questions", "count": 20 }
           ]
         },
         {
@@ -345,9 +327,8 @@
           "number": 15,
           "title": "Chemistry in Everyday Life",
           "sections": [
-            { "id": "mcq", "label": "Multiple Choice", "count": 15 },
-            { "id": "short", "label": "Short Answer", "count": 10 },
-            { "id": "long", "label": "Detail Answer", "count": 4 }
+            { "id": "mcq", "label": "Choose The Correct Answer", "count": 15 },
+            { "id": "short", "label": "Answer The Following Questions", "count": 17 }
           ]
         }
       ]

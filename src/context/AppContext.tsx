@@ -472,8 +472,55 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [showToast]
   );
 
-  const sendPasswordReset = useCallback(async (email: string) => {
-    await sendPasswordResetEmail(auth, email.trim());
+  const sendPasswordReset = useCallback(async (identifierOrEmail: string) => {
+    const clean = identifierOrEmail.trim();
+    if (!clean) {
+      throw new Error('Enter your registered email address or username.');
+    }
+
+    let targetEmail = clean;
+    if (!clean.includes('@')) {
+      const uname = normalizeUsername(clean);
+      const snap = await getDoc(doc(db, 'usernames', uname));
+      if (!snap.exists()) {
+        throw new Error('No account found with that username.');
+      }
+      targetEmail = String(snap.data().email || '').trim();
+      if (!targetEmail) {
+        throw new Error('No email address is linked to that username.');
+      }
+    }
+
+    try {
+      await sendPasswordResetEmail(auth, targetEmail, {
+        url: `${window.location.origin}/login`,
+        handleCodeInApp: false,
+      });
+    } catch (err) {
+      const code = (err as { code?: string })?.code ?? '';
+      // If current preview/dev origin is not yet in Firebase Authorized Domains, retry with default Firebase action URL.
+      if (code === 'auth/unauthorized-continue-uri' || code === 'auth/invalid-continue-uri') {
+        await sendPasswordResetEmail(auth, targetEmail);
+        return;
+      }
+      if (code === 'auth/invalid-email') {
+        throw new Error('Please enter a valid email address.');
+      }
+      if (code === 'auth/user-not-found') {
+        throw new Error('No Email/Password account was found for that email address.');
+      }
+      if (code === 'auth/too-many-requests') {
+        throw new Error('Too many reset requests. Please wait a few minutes and try again.');
+      }
+      if (code === 'auth/network-request-failed') {
+        throw new Error('Network error while sending reset email. Check your internet connection and retry.');
+      }
+      throw new Error(
+        err instanceof Error
+          ? err.message
+          : 'Could not send the password reset email. Check Firebase Authentication SMTP settings.'
+      );
+    }
   }, []);
 
   const resendVerificationEmail = useCallback(async () => {
